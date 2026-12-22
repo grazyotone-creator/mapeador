@@ -12,8 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle assembleDebug
+      - run: |
+          [ -f Mapeador.zip ] && unzip -o Mapeador.zip
+          cd "$(dirname "$(find . -name settings.gradle | head -1)")"
+          gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/"
       - uses: actions/upload-artifact@v4
         with:
           name: mapeador-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app-debug.apk
